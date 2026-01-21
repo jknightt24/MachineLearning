@@ -1,6 +1,7 @@
 # Uses Q-learning to train an agent to play Connect 4 against the player.
 
 import numpy as np
+import matplotlib.pyplot as plt
 import pygame
 import sys
 
@@ -12,7 +13,7 @@ class Connect4Board:
         self.board = np.zeros((self.ROWS, self.COLS), dtype=int)
 
     def drop_piece(self, col, piece):
-        for row in range(self.ROWS):  # Changed from range(self.ROWS-1, -1, -1)
+        for row in range(self.ROWS):  
             if self.board[row][col] == 0:
                 self.board[row][col] = piece
                 return True
@@ -94,7 +95,7 @@ class Connect4Board:
         return False, -1
 
     def can_opponent_win_two_moves_simple(self, opponent_piece, agent_piece):
-        """Check if opponent can force a win in two moves (only for high-value columns)"""
+        """Check if opponent can force a win in two moves (focused on 6 rows only)"""
         high_value_cols = [3, 2, 4, 1, 5, 0, 6]  # Center-first priority
         
         # Only check if opponent has existing threats in high-value columns
@@ -201,7 +202,7 @@ def count_threats(board, piece):
     return threat_count
 
 def train_q_learning(episodes=10000):
-    agent1 = QLearningAgent(epsilon=0.2, alpha=0.3, gamma=0.7)  # Player 1 (more defensive and explorative)
+    agent1 = QLearningAgent(epsilon=0.1, alpha=0.3, gamma=0.7)  # Player 1 (more defensive and explorative)
     agent2 = QLearningAgent(epsilon=0.1, alpha=0.25, gamma=0.4)  # Player 2 (more aggressive)
     board = Connect4Board()
     
@@ -482,7 +483,7 @@ def show_replay_prompt(gui):
 # Update main section
 if __name__ == "__main__":
     print("Training agent...")
-    trained_agent = train_q_learning(episodes=30000)
+    trained_agent = train_q_learning(episodes=50000)
     print("Training complete! Starting game...")
     play_game_gui(trained_agent, delay=500)  # 500ms delay between moves
 
